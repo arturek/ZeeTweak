@@ -16,8 +16,11 @@ IMAGEODIR := $(ODIR)/$(TARGET)/image
 BINODIR := $(ODIR)/$(TARGET)/bin
 FIRMWAREDIR := $(TOP_DIR)/firmware
 
-FIRMWARE_NAME ?= ZeeTweak
-FIRMWARE_VERSION ?= 5.0
+# Unmerged experimental fork build: distinguish filename and 15-char header
+# version string from official ZeeTweak releases (shared protocol cap bits may
+# differ from future upstream versions).
+FIRMWARE_NAME ?= ZeeTweak-dev
+FIRMWARE_VERSION ?= 5.0-exp
 FIRMWARE_BASENAME := $(FIRMWARE_NAME)_v$(FIRMWARE_VERSION)
 FIRMWARE_OUT := $(IMAGEODIR)/$(FIRMWARE_BASENAME)
 FIRMWARE_FLS := $(FIRMWAREDIR)/$(FIRMWARE_BASENAME).fls
@@ -25,7 +28,7 @@ FIRMWARE_BIN := $(FIRMWARE_OUT).bin
 FIRMWARE_IMG := $(FIRMWARE_OUT).img
 FIRMWARE_ELF := $(FIRMWARE_OUT).elf
 FIRMWARE_ELF_MAP := $(FIRMWARE_OUT).map
-FIRMWARE_VERSION_STR ?= $(FIRMWARE_NAME) v$(FIRMWARE_VERSION)
+FIRMWARE_VERSION_STR ?= ZT-dev v5.0-exp
 SDK_TOOLS := $(TOP_DIR)/tools/$(CONFIG_ARCH_TYPE)
 WM_TOOL ?= $(SDK_TOOLS)/wm_tool
 PYTHON ?= python3
